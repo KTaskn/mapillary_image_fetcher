@@ -136,6 +136,8 @@ def main():
 
     out_dir = Path(args.output)
     out_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir = out_dir / "raw"
+    raw_dir.mkdir(exist_ok=True)
 
     n_tiles = round(args.radius * 2 / 50)
     print(f"緯度: {args.lat}, 経度: {args.lon}", file=sys.stderr)
@@ -162,11 +164,11 @@ def main():
             continue
 
         ext = "jpg"
-        raw_path = out_dir / f"{img_id}_raw.{ext}"
+        dl_path = (raw_dir if is_pano else out_dir) / f"{img_id}.{ext}"
         print(f"  [{i}/{len(selected)}] {img_id} ({'360度' if is_pano else '通常'}) ダウンロード中...", file=sys.stderr)
 
         try:
-            download_image(url, raw_path, args.token)
+            download_image(url, dl_path, args.token)
         except requests.HTTPError as e:
             print(f"  エラー: ダウンロード失敗 HTTPエラー {e.response.status_code}: {e}", file=sys.stderr)
             continue
@@ -175,20 +177,17 @@ def main():
             continue
 
         if is_pano and not args.no_convert:
-            out_path = out_dir / f"{img_id}_perspective.{ext}"
+            out_path = out_dir / f"{img_id}.{ext}"
             print(f"    360度→透視投影に変換中... -> {out_path.name}", file=sys.stderr)
             try:
                 equirectangular_to_perspective(
-                    raw_path, out_path, fov_deg=args.fov, yaw_deg=args.yaw, pitch_deg=args.pitch
+                    dl_path, out_path, fov_deg=args.fov, yaw_deg=args.yaw, pitch_deg=args.pitch
                 )
             except Exception as e:
                 print(f"  エラー: 変換失敗: {e}", file=sys.stderr)
-        else:
-            final_path = out_dir / f"{img_id}.{ext}"
-            raw_path.rename(final_path)
-            raw_path = final_path
+                continue
 
-        print(f"    保存: {raw_path}", file=sys.stderr)
+        print(f"    保存: {out_dir / f'{img_id}.{ext}'}", file=sys.stderr)
 
     print("完了", file=sys.stderr)
 

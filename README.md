@@ -102,8 +102,11 @@ python pano_convert.py images/XXX_raw.jpg output.jpg --yaw 90 --pitch -10 --fov 
 
 ## 出力ファイル
 
-| ファイル名 | 内容 |
-|---|---|
-| `{image_id}_raw.jpg` | 360度パノラマ画像（変換前） |
-| `{image_id}_perspective.jpg` | 透視投影に変換した画像 |
-| `{image_id}.jpg` | 通常画像（変換不要なもの） |
+```
+images/
+  {image_id}.jpg       通常画像、および360度パノラマの変換済み画像
+  raw/
+    {image_id}.jpg     360度パノラマの変換前原本
+```
+
+後処理ツールへは `images/` 直下を渡すことで、変換前のrawファイルを自動的に除外できます。
