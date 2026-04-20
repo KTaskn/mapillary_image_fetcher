@@ -52,7 +52,7 @@ python fetch_mapillary.py 35.6812 139.7671 -n 10 -r 100
 
 ```bash
 docker run --rm \
-  -e MAPILLARY_ACCESS_TOKEN="your_token_here" \
+  --env-file .env \
   -v $(pwd)/images:/app/images \
   mapillary-fetcher 35.6812 139.7671 -n 5
 ```
