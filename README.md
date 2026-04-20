@@ -72,7 +72,7 @@ docker run --rm \
 
 ### パノラマ画像の変換単体実行（pano_convert.py）
 
-ダウンロード済みの`_raw.jpg`に対してyaw/pitchを変えながら試行錯誤できます。
+ダウンロード済みのrawファイルに対してyaw/pitchを変えながら試行錯誤できます。
 
 ```bash
 python pano_convert.py <入力画像> <出力画像> [オプション]
@@ -81,13 +81,13 @@ python pano_convert.py <入力画像> <出力画像> [オプション]
 **例: 正面を切り出し**
 
 ```bash
-python pano_convert.py images/XXX_raw.jpg output.jpg
+python pano_convert.py images/koza/raw/XXX.jpg output.jpg
 ```
 
 **例: 右90°・やや下向きで切り出し**
 
 ```bash
-python pano_convert.py images/XXX_raw.jpg output.jpg --yaw 90 --pitch -10 --fov 80
+python pano_convert.py images/koza/raw/XXX.jpg output.jpg --yaw 90 --pitch -10 --fov 80
 ```
 
 #### オプション
@@ -100,13 +100,14 @@ python pano_convert.py images/XXX_raw.jpg output.jpg --yaw 90 --pitch -10 --fov 
 | `--width` | `1024` | 出力幅（px） |
 | `--height` | `768` | 出力高さ（px） |
 
-## 出力ファイル
+## 出力ディレクトリ構造
 
 ```
 images/
-  {image_id}.jpg       通常画像、および360度パノラマの変換済み画像
-  raw/
-    {image_id}.jpg     360度パノラマの変換前原本
+  {location}/
+    {image_id}.jpg       通常画像、および360度パノラマの変換済み画像
+    raw/
+      {image_id}.jpg     360度パノラマの変換前原本
 ```
 
-後処理ツールへは `images/` 直下を渡すことで、変換前のrawファイルを自動的に除外できます。
+後処理ツールへは `{location}/` 直下を渡すことで、変換前のrawファイルを自動的に除外できます。
